@@ -28,7 +28,7 @@
 _RAG 챗봇 구현을 위한 데이터 수집 내역에 대해서 상세하게 기술한다._
 
 - **총 데이터 건수:** 원본 172건 중 재료 및 조리법이 누락된 불량 데이터(11건)를 제외한 **총 161건**
-- **데이터 출처:** 만개의 레시피(`https://m.10000recipe.com`) 중식 카테고리 웹 크롤링 데이터 (`chinese_recipes_1.json` → 정제 후 `chinese_recipes_clean.json`)
+- **데이터 출처:** 만개의 레시피(`https://m.10000recipe.com`) 중식 카테고리 웹 크롤링 데이터 (`chinese_recipes_1.json` → 정제 후 `chinese_recipes_clean.json`) / 이후 변경하여 하여 `chinese_recipes_1.json` 사용하였습니다.
 - **데이터 구성 항목:**
 
 | 항목명 (Key) | 데이터 타입 | 설명 |
