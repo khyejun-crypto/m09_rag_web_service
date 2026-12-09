@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>중식 레시피 챗봇</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 680px;
+            margin: 50px auto;
+            padding: 0 16px;
+            line-height: 1.5;
+        }
+        h1 {
+            margin-bottom: 8px;
+        }
+        .desc {
+            color: #555;
+            margin-top: 0;
+            margin-bottom: 16px;
+        }
+        .samples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .sample-btn {
+            padding: 6px 12px;
+            font-size: 13px;
+            background-color: #f3f3f3;
+            border: 1px solid #ccc;
+            border-radius: 16px;
+            cursor: pointer;
+        }
+        .sample-btn:hover {
+            background-color: #e5e5e5;
+        }
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+        #question-input {
+            flex: 1;
+            padding: 10px 12px;
+            font-size: 16px;
+        }
+        #send-button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #status {
+            margin-top: 16px;
+            color: #666;
+            min-height: 20px;
+        }
+        #answer {
+            min-height: 120px;
+            margin-top: 8px;
+            padding: 16px;
+            background-color: #f3f3f3;
+            border-radius: 6px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>중화 마스터</h1>
+    <p class="desc">
+        보유한 재료나 요리명을 입력하면 등록된 중식 레시피 기준으로 추천 메뉴, 추가 필요 재료, 조리 순서를 안내합니다.
+    </p>
+
+    <div class="samples">
+        <button type="button" class="sample-btn" data-q="두부, 대파, 다진마늘 있어">두부, 대파, 다진마늘 있어</button>
+        <button type="button" class="sample-btn" data-q="새우랑 계란으로 만들 수 있는 중식 볶음밥 알려줘">새우랑 계란 중식 볶음밥</button>
+        <button type="button" class="sample-btn" data-q="가지 요리 레시피 추천해줘">가지 요리 추천</button>
+    </div>
+
+    <div class="input-area">
+        <input
+            type="text"
+            id="question-input"
+            placeholder="보유 재료(예: 닭다리살, 대파, 간장)나 요리를 입력하세요."
+        >
+        <button type="button" id="send-button">
+            레시피 찾기
+        </button>
+    </div>
+
+    <p id="status"></p>
+    <div id="answer">추천 레시피, 추가 필요 재료, 조리 순서가 여기에 표시됩니다.</div>
+
+    <script src="/static/app.js"></script>
+    <script>
+        const questionInput = document.getElementById("question-input");
+        const sendButton = document.getElementById("send-button");
+
+        document.querySelectorAll(".sample-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                questionInput.value = btn.dataset.q;
+                sendButton.click();
+            });
+        });
+    </script>
+</body>
+</html>
